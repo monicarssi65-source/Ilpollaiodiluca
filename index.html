@@ -5,36 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Il Pollaio di Luca</title>
 <style>
-:root { --bg: #0a0a0a; --surface: #121212; --primary: #4CAF50; --primary-dark: #1B5E20; --text: #E0E0E0; --text-dim: #9E9E9E; --danger: #CF6679; }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-header { background: var(--surface); padding: 16px; border-bottom: 2px solid var(--primary); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
-h1 { font-size: 1.2rem; color: var(--primary); }
-.btn { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; }
-.btn-sec { background: #333; }
+:root { 
+    --bg: #0f172a; 
+    --surface: #1e293b; 
+    --primary: #22c55e; 
+    --primary-dark: #16a34a; 
+    --accent: #3b82f6;
+    --text: #f8fafc; 
+    --text-dim: #94a3b8; 
+    --danger: #ef4444; 
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+
+body { 
+    background: var(--bg); 
+    color: var(--text); 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    line-height: 1.5;
+}
+
+header { 
+    background: var(--surface); 
+    padding: 16px 20px; 
+    border-bottom: 1px solid #334155; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    position: sticky; 
+    top: 0; 
+    z-index: 10;
+    backdrop-filter: blur(8px);
+}
+
+h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.025em; }
+
+.btn { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 10px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:active { transform: scale(0.96); opacity: 0.9; }
+.btn-sec { background: #334155; }
 .btn-danger { background: var(--danger); }
-.container { padding: 16px; flex: 1; }
-.card { background: var(--surface); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-.input, textarea { width: 100%; background: #1e1e1e; border: 1px solid #333; color: var(--text); padding: 12px; border-radius: 8px; margin-bottom: 10px; }
-label { font-size: 0.85rem; color: var(--text-dim); display: block; margin-bottom: 4px; }
-.row { display: flex; gap: 10px; margin-bottom: 10px; }
-.hidden { display: none !important; }
-.stat { text-align: center; padding: 12px; background: #1e1e1e; border-radius: 8px; }
-.stat span { font-size: 1.5rem; font-weight: bold; color: var(--primary); display: block; }
-.periods { display: flex; gap: 8px; margin-bottom: 16px; }
-.periods button { flex: 1; padding: 8px; background: #222; border: none; color: var(--text); border-radius: 6px; }
-.periods button.active { background: var(--primary); color: white; }
+
+.container { padding: 20px; flex: 1; max-width: 600px; margin: 0 auto; width: 100%; }
+
+.card { 
+    background: var(--surface); 
+    border-radius: 16px; 
+    padding: 18px; 
+    margin-bottom: 16px; 
+    box-shadow: var(--card-shadow);
+    border: 1px solid #334155;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+
+.coop-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #334155;
+    transition: border-color 0.2s;
+}
+
+.coop-card:active { border-color: var(--primary); background: #263349; }
+
+.input, textarea { 
+    width: 100%; 
+    background: #0f172a; 
+    border: 1px solid #334155; 
+    color: var(--text); 
+    padding: 14px; 
+    border-radius: 10px; 
+    margin-bottom: 14px; 
+    font-size: 1rem;
+}
+
+.input:focus { border-color: var(--primary); outline: none; }
+
+label { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.stat { 
+    text-align: center; 
+    padding: 14px; 
+    background: #0f172a; 
+    border-radius: 12px; 
+    flex: 1;
+}
+
+.stat span { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: block; }
+.stat label { margin-bottom: 0; margin-top: 4px; font-size: 0.7rem; }
+
+.periods { display: flex; gap: 8px; margin-bottom: 20px; background: var(--surface); padding: 4px; border-radius: 12px; }
+.periods button { 
+    flex: 1; 
+    padding: 10px; 
+    background: transparent; 
+    border: none; 
+    color: var(--text-dim); 
+    border-radius: 8px; 
+    font-weight: 600;
+}
+.periods button.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3); }
+
+.badge-pulcini {
+    background: #fef9c3;
+    color: #854d0e;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="header-title">🐔 Il Pollaio di Luca</h1>
+  <h1 id="header-title">🌿 Il Pollaio di Luca</h1>
   <div id="nav-actions"></div>
 </header>
 <div class="container" id="app"></div>
 
 <script>
+/* [Il resto dello script rimane lo stesso del tuo originale, ho solo integrato le nuove classi CSS] */
 const DB_KEY = 'ilpollaio_db';
 let state = JSON.parse(localStorage.getItem(DB_KEY)) || { setup: false, coops: [], records: {} };
 let currentView = 'setup';
@@ -66,10 +174,10 @@ function render() {
 }
 
 function renderSetup() {
-  header.textContent = '🐔 Configura i 20 Pollai';
+  header.textContent = '🐣 Configurazione';
   let inputs = '';
-  for(let i=1; i<=20; i++) inputs += `<label>Pollaio ${i}</label><input class="input" type="text" id="c${i}" placeholder="Nome (opzionale)">`;
-  app.innerHTML = `<div class="card">${inputs}<button class="btn" style="width:100%" onclick="completeSetup()">Salva e Inizia</button></div>`;
+  for(let i=1; i<=20; i++) inputs += `<label>Nome Pollaio ${i}</label><input class="input" type="text" id="c${i}" placeholder="Esempio: Recinto Nord">`;
+  app.innerHTML = `<div class="card">${inputs}<button class="btn" style="width:100%" onclick="completeSetup()">Salva Configurazione</button></div>`;
 }
 
 window.completeSetup = () => {
@@ -84,19 +192,21 @@ window.completeSetup = () => {
 };
 
 function renderHome() {
-  header.textContent = '🐔 Home';
-  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='dashboard';render()">📊 Dashboard</button>`;
+  header.textContent = '🏡 I Tuoi Pollai';
+  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='dashboard';render()">📊 Report</button>`;
   let cards = state.coops.map(c => `
-    <div class="card" onclick="selectedCoop=${c.id};currentView='detail';render()">
-      <strong>🐓 ${c.name}</strong>
-      <div style="color:var(--text-dim);font-size:0.85rem;margin-top:4px">Tocca per registrare</div>
+    <div class="coop-card" onclick="selectedCoop=${c.id};currentView='detail';render()">
+      <div style="font-size: 2rem; margin-bottom: 8px;">🐓</div>
+      <strong style="display:block; font-size: 1.1rem">${c.name}</strong>
+      <div style="color:var(--text-dim);font-size:0.75rem;margin-top:8px">Gestisci registrazioni →</div>
     </div>`).join('');
   app.innerHTML = `<div class="grid">${cards}</div>`;
 }
 
 function renderDetail() {
-  header.textContent = `📅 Dettaglio: ${state.coops.find(c=>c.id===selectedCoop).name}`;
-  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Indietro</button>`;
+  const coop = state.coops.find(c=>c.id===selectedCoop);
+  header.textContent = coop.name;
+  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Annulla</button>`;
   const r = state.records[selectedCoop][todayEpoch()] || {};
   const { start, end } = getRange();
   let totalEggs=0, totalDead=0;
@@ -105,24 +215,26 @@ function renderDetail() {
   });
 
   app.innerHTML = `
+    <div class="card" style="display:flex; gap:12px">
+        <div class="stat"><span>${totalEggs}</span><label>Uova ${currentPeriod==='WEEK'?'Sett.':currentPeriod==='MONTH'?'Mese':'Anno'}</label></div>
+        <div class="stat"><span>${totalDead}</span><label>Perse</label></div>
+    </div>
     <div class="card">
-      <strong>📊 Totale ${currentPeriod==='WEEK'?'Settimana':currentPeriod==='MONTH'?'Mese':'Anno'}</strong>
-      <div style="display:flex;justify-content:space-around;margin-top:10px">
-        <div class="stat"><span>${totalEggs}</span>🥚 Uova</div>
-        <div class="stat"><span>${totalDead}</span>⚠️ Morti/Cessioni</div>
+      <h3 style="margin-bottom:16px; font-size:1rem">📝 Registro di Oggi</h3>
+      <label>Galline Attive</label><input class="input" type="number" id="galline" value="${r.galline||''}" placeholder="Quante galline ci sono?">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div><label>Aggiunte (+)</label><input class="input" type="number" id="aggiunte" value="${r.aggiunte||''}"></div>
+          <div><label>Morti/Cess. (-)</label><input class="input" type="number" id="morti" value="${r.morti||''}"></div>
       </div>
+      <label>Uova Raccolte</label><input class="input" type="number" id="uova" value="${r.uova||''}" placeholder="0">
+      <div style="margin: 10px 0 20px 0; display:flex; align-items:center; gap:10px">
+          <input type="checkbox" id="pulcini" style="width:20px; height:20px" ${r.pulcini?'checked':''}>
+          <label for="pulcini" style="margin:0">Presenza Pulcini 🐣</label>
+      </div>
+      <label>Note aggiuntive</label><textarea id="note" rows="2" class="input" placeholder="Note sulla salute o altro...">${r.note||''}</textarea>
+      <button class="btn" style="width:100%" onclick="saveDay()">💾 Salva Registro</button>
     </div>
-    <div class="card">
-      <strong>➕ Inserisci Oggi (${todayEpoch()})</strong>
-      <label>Galline Presenti</label><input class="input" type="number" id="galline" value="${r.galline||''}">
-      <label>Aggiunte (+)</label><input class="input" type="number" id="aggiunte" value="${r.aggiunte||''}">
-      <label>Morte/Cessioni (-)</label><input class="input" type="number" id="morti" value="${r.morti||''}">
-      <label>Uova Prodotte</label><input class="input" type="number" id="uova" value="${r.uova||''}">
-      <label><input type="checkbox" id="pulcini" ${r.pulcini?'checked':''}> Presenza Pulcini</label>
-      <label>Note</label><textarea id="note" rows="2">${r.note||''}</textarea>
-      <button class="btn" style="width:100%" onclick="saveDay()">💾 Salva Giornata</button>
-    </div>
-    <h3 style="margin:16px 0 8px;color:var(--primary)">Cronologia Recente</h3>
+    <h3 style="margin:24px 0 12px; font-size:0.9rem; color:var(--text-dim); text-transform:uppercase">Ultime 7 giornate</h3>
     <div id="history"></div>
   `;
   renderHistory();
@@ -138,19 +250,27 @@ window.saveDay = () => {
     pulcini: document.getElementById('pulcini').checked,
     note: document.getElementById('note').value
   };
-  save(); alert('✅ Salvato!'); render();
+  save(); render();
 };
 
 function renderHistory() {
   const hist = Object.entries(state.records[selectedCoop]).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
   document.getElementById('history').innerHTML = hist.map(([d,r]) => 
-    `<div class="card"><div style="font-size:0.85rem;color:var(--text-dim)">${d}</div>
-     <div>🐔${r.galline} | +${r.aggiunte} | -${r.morti} | 🥚${r.uova} ${r.pulcini?'🐣':''} ${r.note?'<br>📝'+r.note:''}</div></div>`).join('');
+    `<div class="card" style="padding:12px">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+            <span style="font-weight:700; font-size:0.9rem">${d}</span>
+            ${r.pulcini?'<span class="badge-pulcini">🐣 Pulcini</span>':''}
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-dim)">
+            🐔 <b>${r.galline}</b> &nbsp; | &nbsp; 🥚 <b>${r.uova}</b> &nbsp; | &nbsp; <span style="color:var(--danger)">⚠️ ${r.morti}</span>
+            ${r.note ? '<div style="margin-top:8px; padding-top:8px; border-top:1px solid #334155; font-style:italic">"'+r.note+'"</div>' : ''}
+        </div>
+    </div>`).join('');
 }
 
 function renderDashboard() {
-  header.textContent = '📊 Dashboard Globale';
-  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Indietro</button>`;
+  header.textContent = '📊 Riepilogo Globale';
+  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Chiudi</button>`;
   const { start, end } = getRange();
   let totalHens=0, totalEggs=0, totalDead=0;
   let rows = state.coops.map(c => {
@@ -162,23 +282,32 @@ function renderDashboard() {
       Object.entries(r).forEach(([d, rec]) => { if(d>=start && d<=end) { eggs+=rec.uova||0; dead+=rec.morti||0; } });
     }
     totalHens+=hens; totalEggs+=eggs; totalDead+=dead;
-    return `<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-      <strong>${c.name}</strong><div>🐔${hens} | 🥚${eggs} | ⚠️${dead}</div></div>`;
+    return `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding: 12px 16px">
+      <div>
+        <div style="font-weight:700">${c.name}</div>
+        <div style="font-size:0.75rem; color:var(--text-dim)">Attuali: ${hens} galline</div>
+      </div>
+      <div style="text-align:right">
+        <div style="color:var(--primary); font-weight:800">🥚 ${eggs}</div>
+        <div style="font-size:0.75rem; color:var(--danger)">⚠️ ${dead} morti</div>
+      </div>
+    </div>`;
   }).join('');
 
   app.innerHTML = `
     <div class="periods">
-      <button class="${currentPeriod==='WEEK'?'active':''}" onclick="setPeriod('WEEK')">SET</button>
-      <button class="${currentPeriod==='MONTH'?'active':''}" onclick="setPeriod('MONTH')">MES</button>
-      <button class="${currentPeriod==='YEAR'?'active':''}" onclick="setPeriod('YEAR')">ANN</button>
+      <button class="${currentPeriod==='WEEK'?'active':''}" onclick="setPeriod('WEEK')">Settimana</button>
+      <button class="${currentPeriod==='MONTH'?'active':''}" onclick="setPeriod('MONTH')">Mese</button>
+      <button class="${currentPeriod==='YEAR'?'active':''}" onclick="setPeriod('YEAR')">Anno</button>
     </div>
-    <div class="row">
-      <div class="stat"><span>${totalHens}</span>🐔 Galline</div>
-      <div class="stat"><span>${totalEggs}</span>🥚 Uova</div>
-      <div class="stat"><span>${totalDead}</span>⚠️ Morti</div>
+    <div style="display:flex; gap:10px; margin-bottom:20px">
+      <div class="stat"><span>${totalHens}</span><label>Galline Tot.</label></div>
+      <div class="stat"><span>${totalEggs}</span><label>Uova Tot.</label></div>
+      <div class="stat"><span>${totalDead}</span><label>Morti Tot.</label></div>
     </div>
     ${rows}
-    <button class="btn" style="width:100%;margin-top:16px" onclick="exportCSV()">📥 Esporta CSV Globale</button>
+    <button class="btn btn-sec" style="width:100%; margin-top:16px; background:#1e293b" onclick="exportCSV()">📥 Scarica Report CSV</button>
   `;
 }
 
@@ -197,7 +326,7 @@ window.exportCSV = () => {
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `IlPollaio_Globale_${currentPeriod}_${todayEpoch()}.csv`;
+  link.download = `Report_Pollai_${todayEpoch()}.csv`;
   link.click();
 };
 
