@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Il Pollaio di Luca</title>
+<style>
+:root { --bg: #0a0a0a; --surface: #121212; --primary: #4CAF50; --primary-dark: #1B5E20; --text: #E0E0E0; --text-dim: #9E9E9E; --danger: #CF6679; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+header { background: var(--surface); padding: 16px; border-bottom: 2px solid var(--primary); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+h1 { font-size: 1.2rem; color: var(--primary); }
+.btn { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; }
+.btn-sec { background: #333; }
+.btn-danger { background: var(--danger); }
+.container { padding: 16px; flex: 1; }
+.card { background: var(--surface); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.input, textarea { width: 100%; background: #1e1e1e; border: 1px solid #333; color: var(--text); padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+label { font-size: 0.85rem; color: var(--text-dim); display: block; margin-bottom: 4px; }
+.row { display: flex; gap: 10px; margin-bottom: 10px; }
+.hidden { display: none !important; }
+.stat { text-align: center; padding: 12px; background: #1e1e1e; border-radius: 8px; }
+.stat span { font-size: 1.5rem; font-weight: bold; color: var(--primary); display: block; }
+.periods { display: flex; gap: 8px; margin-bottom: 16px; }
+.periods button { flex: 1; padding: 8px; background: #222; border: none; color: var(--text); border-radius: 6px; }
+.periods button.active { background: var(--primary); color: white; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="header-title">🐔 Il Pollaio di Luca</h1>
+  <div id="nav-actions"></div>
+</header>
+<div class="container" id="app"></div>
+
+<script>
+const DB_KEY = 'ilpollaio_db';
+let state = JSON.parse(localStorage.getItem(DB_KEY)) || { setup: false, coops: [], records: {} };
+let currentView = 'setup';
+let selectedCoop = null;
+let currentPeriod = 'MONTH';
+
+function save() { localStorage.setItem(DB_KEY, JSON.stringify(state)); }
+function todayEpoch() { return new Date().toISOString().split('T')[0]; }
+function getRange() {
+  const now = new Date();
+  let start = new Date();
+  if(currentPeriod==='WEEK') { start.setDate(now.getDate() - now.getDay() + 1); }
+  else if(currentPeriod==='MONTH') { start.setDate(1); }
+  else { start.setMonth(0, 1); }
+  return { start: start.toISOString().split('T')[0], end: todayEpoch() };
+}
+
+const app = document.getElementById('app');
+const header = document.getElementById('header-title');
+const nav = document.getElementById('nav-actions');
+
+function render() {
+  app.innerHTML = '';
+  nav.innerHTML = '';
+  if(!state.setup) return renderSetup();
+  if(currentView === 'home') return renderHome();
+  if(currentView === 'detail') return renderDetail();
+  if(currentView === 'dashboard') return renderDashboard();
+}
+
+function renderSetup() {
+  header.textContent = '🐔 Configura i 20 Pollai';
+  let inputs = '';
+  for(let i=1; i<=20; i++) inputs += `<label>Pollaio ${i}</label><input class="input" type="text" id="c${i}" placeholder="Nome (opzionale)">`;
+  app.innerHTML = `<div class="card">${inputs}<button class="btn" style="width:100%" onclick="completeSetup()">Salva e Inizia</button></div>`;
+}
+
+window.completeSetup = () => {
+  state.coops = [];
+  state.setup = true;
+  for(let i=1; i<=20; i++) {
+    let name = document.getElementById(`c${i}`).value || `Pollaio ${i}`;
+    state.coops.push({ id: i, name });
+    state.records[i] = state.records[i] || {};
+  }
+  save(); currentView = 'home'; render();
+};
+
+function renderHome() {
+  header.textContent = '🐔 Home';
+  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='dashboard';render()">📊 Dashboard</button>`;
+  let cards = state.coops.map(c => `
+    <div class="card" onclick="selectedCoop=${c.id};currentView='detail';render()">
+      <strong>🐓 ${c.name}</strong>
+      <div style="color:var(--text-dim);font-size:0.85rem;margin-top:4px">Tocca per registrare</div>
+    </div>`).join('');
+  app.innerHTML = `<div class="grid">${cards}</div>`;
+}
+
+function renderDetail() {
+  header.textContent = `📅 Dettaglio: ${state.coops.find(c=>c.id===selectedCoop).name}`;
+  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Indietro</button>`;
+  const r = state.records[selectedCoop][todayEpoch()] || {};
+  const { start, end } = getRange();
+  let totalEggs=0, totalDead=0;
+  Object.entries(state.records[selectedCoop]).forEach(([d, rec]) => {
+    if(d>=start && d<=end) { totalEggs += rec.uova||0; totalDead += rec.morti||0; }
+  });
+
+  app.innerHTML = `
+    <div class="card">
+      <strong>📊 Totale ${currentPeriod==='WEEK'?'Settimana':currentPeriod==='MONTH'?'Mese':'Anno'}</strong>
+      <div style="display:flex;justify-content:space-around;margin-top:10px">
+        <div class="stat"><span>${totalEggs}</span>🥚 Uova</div>
+        <div class="stat"><span>${totalDead}</span>⚠️ Morti/Cessioni</div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>➕ Inserisci Oggi (${todayEpoch()})</strong>
+      <label>Galline Presenti</label><input class="input" type="number" id="galline" value="${r.galline||''}">
+      <label>Aggiunte (+)</label><input class="input" type="number" id="aggiunte" value="${r.aggiunte||''}">
+      <label>Morte/Cessioni (-)</label><input class="input" type="number" id="morti" value="${r.morti||''}">
+      <label>Uova Prodotte</label><input class="input" type="number" id="uova" value="${r.uova||''}">
+      <label><input type="checkbox" id="pulcini" ${r.pulcini?'checked':''}> Presenza Pulcini</label>
+      <label>Note</label><textarea id="note" rows="2">${r.note||''}</textarea>
+      <button class="btn" style="width:100%" onclick="saveDay()">💾 Salva Giornata</button>
+    </div>
+    <h3 style="margin:16px 0 8px;color:var(--primary)">Cronologia Recente</h3>
+    <div id="history"></div>
+  `;
+  renderHistory();
+}
+
+window.saveDay = () => {
+  const d = todayEpoch();
+  state.records[selectedCoop][d] = {
+    galline: +document.getElementById('galline').value||0,
+    aggiunte: +document.getElementById('aggiunte').value||0,
+    morti: +document.getElementById('morti').value||0,
+    uova: +document.getElementById('uova').value||0,
+    pulcini: document.getElementById('pulcini').checked,
+    note: document.getElementById('note').value
+  };
+  save(); alert('✅ Salvato!'); render();
+};
+
+function renderHistory() {
+  const hist = Object.entries(state.records[selectedCoop]).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
+  document.getElementById('history').innerHTML = hist.map(([d,r]) => 
+    `<div class="card"><div style="font-size:0.85rem;color:var(--text-dim)">${d}</div>
+     <div>🐔${r.galline} | +${r.aggiunte} | -${r.morti} | 🥚${r.uova} ${r.pulcini?'🐣':''} ${r.note?'<br>📝'+r.note:''}</div></div>`).join('');
+}
+
+function renderDashboard() {
+  header.textContent = '📊 Dashboard Globale';
+  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Indietro</button>`;
+  const { start, end } = getRange();
+  let totalHens=0, totalEggs=0, totalDead=0;
+  let rows = state.coops.map(c => {
+    let r = state.records[c.id];
+    let hens = 0, eggs = 0, dead = 0;
+    if(r) {
+      const last = Object.keys(r).sort().pop();
+      hens = r[last]?.galline || 0;
+      Object.entries(r).forEach(([d, rec]) => { if(d>=start && d<=end) { eggs+=rec.uova||0; dead+=rec.morti||0; } });
+    }
+    totalHens+=hens; totalEggs+=eggs; totalDead+=dead;
+    return `<div class="card" style="display:flex;justify-content:space-between;align-items:center">
+      <strong>${c.name}</strong><div>🐔${hens} | 🥚${eggs} | ⚠️${dead}</div></div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="periods">
+      <button class="${currentPeriod==='WEEK'?'active':''}" onclick="setPeriod('WEEK')">SET</button>
+      <button class="${currentPeriod==='MONTH'?'active':''}" onclick="setPeriod('MONTH')">MES</button>
+      <button class="${currentPeriod==='YEAR'?'active':''}" onclick="setPeriod('YEAR')">ANN</button>
+    </div>
+    <div class="row">
+      <div class="stat"><span>${totalHens}</span>🐔 Galline</div>
+      <div class="stat"><span>${totalEggs}</span>🥚 Uova</div>
+      <div class="stat"><span>${totalDead}</span>⚠️ Morti</div>
+    </div>
+    ${rows}
+    <button class="btn" style="width:100%;margin-top:16px" onclick="exportCSV()">📥 Esporta CSV Globale</button>
+  `;
+}
+
+window.setPeriod = p => { currentPeriod=p; render(); };
+window.exportCSV = () => {
+  const { start, end } = getRange();
+  let csv = `Pollaio;Galline Attuali;Uova (${currentPeriod});Morti (${currentPeriod})\n`;
+  state.coops.forEach(c => {
+    let r = state.records[c.id] || {};
+    let hens = 0, eggs = 0, dead = 0;
+    const last = Object.keys(r).sort().pop();
+    hens = r[last]?.galline || 0;
+    Object.entries(r).forEach(([d, rec]) => { if(d>=start && d<=end) { eggs+=rec.uova||0; dead+=rec.morti||0; } });
+    csv += `${c.name};${hens};${eggs};${dead}\n`;
+  });
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `IlPollaio_Globale_${currentPeriod}_${todayEpoch()}.csv`;
+  link.click();
+};
+
+render();
+</script>
+</body>
+</html>
