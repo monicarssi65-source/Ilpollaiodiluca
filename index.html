@@ -4,332 +4,802 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Il Pollaio di Luca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { 
-    --bg: #0f172a; 
-    --surface: #1e293b; 
-    --primary: #22c55e; 
-    --primary-dark: #16a34a; 
-    --accent: #3b82f6;
-    --text: #f8fafc; 
-    --text-dim: #94a3b8; 
-    --danger: #ef4444; 
-    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+:root {
+  --bg: #0c1a0e;
+  --surface: #132015;
+  --surface2: #1a2d1d;
+  --primary: #4ade80;
+  --primary-dark: #22c55e;
+  --accent: #facc15;
+  --text: #f0fdf4;
+  --text-dim: #6b9e73;
+  --danger: #f87171;
+  --border: #1e3a21;
+  --radius: 14px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-body { 
-    background: var(--bg); 
-    color: var(--text); 
-    min-height: 100vh; 
-    display: flex; 
-    flex-direction: column; 
-    line-height: 1.5;
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, #162d18 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, #0f2410 0%, transparent 50%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
-header { 
-    background: var(--surface); 
-    padding: 16px 20px; 
-    border-bottom: 1px solid #334155; 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
-    position: sticky; 
-    top: 0; 
-    z-index: 10;
-    backdrop-filter: blur(8px);
+h1, h2, h3 { font-family: 'Syne', sans-serif; }
+
+/* ── HEADER ── */
+header {
+  background: rgba(19,32,21,0.9);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+header h1 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ── LAYOUT ── */
+.container { padding: 16px; flex: 1; max-width: 600px; margin: 0 auto; width: 100%; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 14px;
 }
 
-h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.025em; }
+/* ── BUTTONS ── */
+.btn {
+  background: var(--primary);
+  color: #0c1a0e;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.btn:active { transform: scale(0.97); }
+.btn-sm {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-icon {
+  width: auto;
+  padding: 8px 11px;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.btn-del {
+  background: transparent;
+  border: 1px solid rgba(248,113,113,0.35);
+  color: var(--danger);
+}
+.btn-danger-outline {
+  width: 100%;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(248,113,113,0.4);
+  font-size: 0.8rem;
+  padding: 10px;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+.btn-danger-outline:active { opacity: 1; }
 
-.btn { 
-    background: var(--primary); 
-    color: white; 
-    border: none; 
-    padding: 12px 20px; 
-    border-radius: 10px; 
-    font-weight: 600; 
-    cursor: pointer; 
-    transition: all 0.2s;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+/* ── INPUTS ── */
+.input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  margin-bottom: 10px;
+}
+.input:focus { outline: none; border-color: var(--primary); }
+.input::placeholder { color: var(--text-dim); }
+.input-label {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+  display: block;
+  font-family: 'Syne', sans-serif;
 }
 
-.btn:active { transform: scale(0.96); opacity: 0.9; }
-.btn-sec { background: #334155; }
-.btn-danger { background: var(--danger); }
+/* ── GRIDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 
-.container { padding: 20px; flex: 1; max-width: 600px; margin: 0 auto; width: 100%; }
-
-.card { 
-    background: var(--surface); 
-    border-radius: 16px; 
-    padding: 18px; 
-    margin-bottom: 16px; 
-    box-shadow: var(--card-shadow);
-    border: 1px solid #334155;
-}
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
-
+/* ── HOME COOP CARDS ── */
+.coop-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 14px; }
 .coop-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-    border: 1px solid #334155;
-    transition: border-color 0.2s;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 15px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.15s;
+}
+.coop-card:active { transform: scale(0.97); background: var(--surface2); }
+.coop-card .icon { font-size: 1.7rem; margin-bottom: 5px; }
+.coop-card strong { display: block; font-family: 'Syne', sans-serif; font-size: 0.88rem; margin-bottom: 3px; }
+.coop-card small { color: var(--text-dim); font-size: 0.68rem; }
+.done-badge {
+  position: absolute; top: 7px; right: 7px;
+  background: var(--primary); color: #0c1a0e;
+  font-size: 0.55rem; font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  padding: 2px 6px; border-radius: 99px;
 }
 
-.coop-card:active { border-color: var(--primary); background: #263349; }
+/* ── STAT BOX ── */
+.stat-box {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.stat-box .val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-family: 'Syne', sans-serif;
+  color: var(--primary);
+  display: block;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.stat-box .val.egg  { color: var(--accent); }
+.stat-box .val.dead { color: var(--danger); }
+.stat-box label { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; }
 
-.input, textarea { 
-    width: 100%; 
-    background: #0f172a; 
-    border: 1px solid #334155; 
-    color: var(--text); 
-    padding: 14px; 
-    border-radius: 10px; 
-    margin-bottom: 14px; 
-    font-size: 1rem;
+/* ── TABS ── */
+.tabs {
+  display: flex; gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  flex-wrap: wrap;
+}
+.tabs button {
+  flex: 1; min-width: max-content;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tabs button.active { background: var(--primary); color: #0c1a0e; }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 10px;
 }
 
-.input:focus { border-color: var(--primary); outline: none; }
-
-label { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-
-.stat { 
-    text-align: center; 
-    padding: 14px; 
-    background: #0f172a; 
-    border-radius: 12px; 
-    flex: 1;
+/* ── FILTER LABEL ── */
+.filter-label {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  display: block;
+  font-family: 'Syne', sans-serif;
 }
 
-.stat span { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: block; }
-.stat label { margin-bottom: 0; margin-top: 4px; font-size: 0.7rem; }
+/* ── COOP ROW (dashboard breakdown) ── */
+.coop-row { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.coop-row:last-child { border-bottom: none; }
+.coop-row-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.coop-row .name { font-family: 'Syne', sans-serif; font-size: 0.88rem; }
+.coop-row .nums { display: flex; gap: 10px; }
+.coop-row .num { text-align: right; }
+.coop-row .num span { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; display: block; line-height: 1.1; }
+.coop-row .num label { font-size: 0.58rem; color: var(--text-dim); }
+.coop-row .egg span { color: var(--accent); }
+.coop-row .dead span { color: var(--danger); }
+.trend-bar { background: var(--border); border-radius: 99px; height: 4px; overflow: hidden; }
+.trend-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary-dark), var(--primary)); transition: width 0.5s ease; }
 
-.periods { display: flex; gap: 8px; margin-bottom: 20px; background: var(--surface); padding: 4px; border-radius: 12px; }
-.periods button { 
-    flex: 1; 
-    padding: 10px; 
-    background: transparent; 
-    border: none; 
-    color: var(--text-dim); 
-    border-radius: 8px; 
-    font-weight: 600;
+/* ── HISTORY ROWS ── */
+.history-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem;
 }
-.periods button.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3); }
+.history-row:last-child { border-bottom: none; }
+.history-row .date { color: var(--text-dim); font-size: 0.72rem; min-width: 80px; }
+.pills { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.pill { padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-family: 'Syne', sans-serif; font-weight: 700; }
+.pill-egg  { background: rgba(250,204,21,0.15); color: var(--accent); }
+.pill-dead { background: rgba(248,113,113,0.15); color: var(--danger); }
+.pill-hen  { background: rgba(74,222,128,0.12); color: var(--primary); }
 
-.badge-pulcini {
-    background: #fef9c3;
-    color: #854d0e;
-    padding: 2px 8px;
-    border-radius: 99px;
-    font-size: 0.7rem;
-    font-weight: 700;
+/* ── MANAGE ROWS ── */
+.manage-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+}
+.manage-row:last-child { border-bottom: none; }
+.manage-row .input { margin-bottom: 0; flex: 1; }
+
+/* ── MULTI-ENTRY BLOCKS ── */
+.entry-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  background: var(--bg);
+}
+.entry-block-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.done-inline {
+  font-size: 0.65rem;
+  background: var(--primary); color: #0c1a0e;
+  padding: 2px 8px; border-radius: 99px;
+}
+
+/* ── EMPTY ── */
+.empty { text-align: center; padding: 24px 0; color: var(--text-dim); font-size: 0.88rem; }
+.empty .big { font-size: 2rem; margin-bottom: 6px; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--primary); color: #0c1a0e;
+  padding: 11px 22px; border-radius: 99px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 999; white-space: nowrap; pointer-events: none;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── SETUP ── */
+.setup-hero { text-align: center; padding: 18px 0 20px; }
+.setup-hero .big { font-size: 3rem; margin-bottom: 8px; }
+
+/* ── FOOTER ── */
+.app-footer {
+  text-align: center;
+  padding: 20px 16px;
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
 }
 </style>
 </head>
 <body>
+
 <header>
-  <h1 id="header-title">🌿 Il Pollaio di Luca</h1>
-  <div id="nav-actions"></div>
+  <h1 id="header-title">🌿 Pollaio Luca</h1>
+  <div class="header-actions" id="nav-actions"></div>
 </header>
+
 <div class="container" id="app"></div>
+<div id="toast">✓ Salvato!</div>
+<div class="app-footer">
+  🐓 Il Pollaio di Luca — App per la gestione quotidiana dei tuoi pollai
+</div>
 
 <script>
-/* [Il resto dello script rimane lo stesso del tuo originale, ho solo integrato le nuove classi CSS] */
-const DB_KEY = 'ilpollaio_db';
-let state = JSON.parse(localStorage.getItem(DB_KEY)) || { setup: false, coops: [], records: {} };
-let currentView = 'setup';
-let selectedCoop = null;
-let currentPeriod = 'MONTH';
+// ═══════════════════════════════════════════
+//  STATO & PERSISTENZA
+// ═══════════════════════════════════════════
+const DB_KEY = 'ilpollaio_db_v2';
 
-function save() { localStorage.setItem(DB_KEY, JSON.stringify(state)); }
-function todayEpoch() { return new Date().toISOString().split('T')[0]; }
-function getRange() {
-  const now = new Date();
-  let start = new Date();
-  if(currentPeriod==='WEEK') { start.setDate(now.getDate() - now.getDay() + 1); }
-  else if(currentPeriod==='MONTH') { start.setDate(1); }
-  else { start.setMonth(0, 1); }
-  return { start: start.toISOString().split('T')[0], end: todayEpoch() };
+let state;
+let currentView = 'home';
+let dashPeriod  = 'WEEK';
+let dashCoop    = 'ALL';
+
+function loadData() {
+  try {
+    const s = localStorage.getItem(DB_KEY);
+    if (!s) return { setup:false, coops:[], records:{}, nextId:11 };
+    const p = JSON.parse(s);
+    if (!p.records) p.records = {};
+    if (!p.coops)   p.coops   = [];
+    if (!p.nextId)  p.nextId  = 11;
+    return p;
+  } catch(e) {
+    return { setup:false, coops:[], records:{}, nextId:11 };
+  }
 }
 
-const app = document.getElementById('app');
-const header = document.getElementById('header-title');
-const nav = document.getElementById('nav-actions');
+function save() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(state)); }
+  catch(e) { alert('Errore salvataggio! Memoria piena?'); }
+}
+
+state = loadData();
+currentView = state.setup ? 'home' : 'setup';
+
+// ═══════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+function formatDate(s) {
+  const [y,m,d] = s.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function dateFrom(period) {
+  const d = new Date();
+  if (period === 'WEEK')  d.setDate(d.getDate() - 6);
+  if (period === 'MONTH') d.setDate(d.getDate() - 29);
+  if (period === 'YEAR')  d.setFullYear(d.getFullYear() - 1);
+  d.setHours(0,0,0,0);
+  return d;
+}
+
+function getRecordsInRange(coopId, period) {
+  const from = dateFrom(period);
+  const recs = state.records[coopId] || {};
+  return Object.entries(recs)
+    .filter(([d]) => new Date(d) >= from)
+    .sort(([a],[b]) => a < b ? 1 : -1);
+}
+
+function sumCoops(ids, period) {
+  let uova=0, morti=0, galline=0, days=0;
+  ids.forEach(id => {
+    const recs = getRecordsInRange(id, period);
+    recs.forEach(([,r]) => { uova += r.uova||0; morti += r.morti||0; days++; });
+    if (recs.length) galline += recs[0][1].galline||0;
+  });
+  return { uova, morti, galline, days };
+}
+
+function hasTodayRecord(id) {
+  return !!(state.records[id]?.[todayStr()]);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg || '✓ Salvato!';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ═══════════════════════════════════════════
+//  RENDER ROUTER
+// ═══════════════════════════════════════════
+const app    = document.getElementById('app');
+const hTitle = document.getElementById('header-title');
+const nav    = document.getElementById('nav-actions');
 
 function render() {
-  app.innerHTML = '';
-  nav.innerHTML = '';
-  if(!state.setup) return renderSetup();
-  if(currentView === 'home') return renderHome();
-  if(currentView === 'detail') return renderDetail();
-  if(currentView === 'dashboard') return renderDashboard();
+  try {
+    app.innerHTML = '';
+    nav.innerHTML = '';
+    if (!state.setup)                return renderSetup();
+    if (currentView === 'home')      return renderHome();
+    if (currentView === 'entry')     return renderEntry();
+    if (currentView === 'dashboard') return renderDashboard();
+    if (currentView === 'manage')    return renderManage();
+  } catch(err) {
+    app.innerHTML = `<div class="card" style="color:var(--danger)">
+      <strong>Errore:</strong> ${err.message}
+      <br><br><button class="btn btn-danger-outline" onclick="confirmReset()">Reset app</button>
+    </div>`;
+  }
 }
 
+// ═══════════════════════════════════════════
+//  SETUP
+// ═══════════════════════════════════════════
 function renderSetup() {
-  header.textContent = '🐣 Configurazione';
-  let inputs = '';
-  for(let i=1; i<=20; i++) inputs += `<label>Nome Pollaio ${i}</label><input class="input" type="text" id="c${i}" placeholder="Esempio: Recinto Nord">`;
-  app.innerHTML = `<div class="card">${inputs}<button class="btn" style="width:100%" onclick="completeSetup()">Salva Configurazione</button></div>`;
+  hTitle.textContent = '🐣 Configurazione';
+  let rows = '';
+  for (let i=1; i<=10; i++)
+    rows += `<input class="input" type="text" id="c${i}" placeholder="Pollaio ${i} (lascia vuoto per saltare)">`;
+  app.innerHTML = `
+    <div class="setup-hero">
+      <div class="big">🐓</div>
+      <h2>Benvenuto!</h2>
+      <p style="color:var(--text-dim);font-size:0.9rem;margin-top:5px">
+        Dai un nome ai tuoi pollai.<br>Puoi aggiungerne altri in seguito da ⚙️.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">🐓 Nomi dei pollai</div>
+      ${rows}
+      <button class="btn" onclick="completeSetup()">✓ Inizia</button>
+      <small style="color:var(--text-dim);display:block;margin-top:10px;text-align:center">
+        Salta pure se non hai nomi precisi — potrai sempre modificarli
+      </small>
+    </div>`;
 }
 
 window.completeSetup = () => {
-  state.coops = [];
-  state.setup = true;
-  for(let i=1; i<=20; i++) {
-    let name = document.getElementById(`c${i}`).value || `Pollaio ${i}`;
-    state.coops.push({ id: i, name });
-    state.records[i] = state.records[i] || {};
+  state.coops   = [];
+  state.records = {};
+  state.nextId  = 11;
+  for (let i=1; i<=10; i++) {
+    const v = document.getElementById(`c${i}`).value.trim();
+    if (v) { state.coops.push({id:i, name:v}); state.records[i]={}; }
   }
-  save(); currentView = 'home'; render();
+  if (!state.coops.length) {
+    state.coops.push({id:1, name:'Pollaio 1'});
+    state.records[1] = {};
+  }
+  state.setup = true;
+  save(); currentView='home'; render();
 };
 
+// ═══════════════════════════════════════════
+//  HOME
+// ═══════════════════════════════════════════
 function renderHome() {
-  header.textContent = '🏡 I Tuoi Pollai';
-  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='dashboard';render()">📊 Report</button>`;
-  let cards = state.coops.map(c => `
-    <div class="coop-card" onclick="selectedCoop=${c.id};currentView='detail';render()">
-      <div style="font-size: 2rem; margin-bottom: 8px;">🐓</div>
-      <strong style="display:block; font-size: 1.1rem">${c.name}</strong>
-      <div style="color:var(--text-dim);font-size:0.75rem;margin-top:8px">Gestisci registrazioni →</div>
-    </div>`).join('');
-  app.innerHTML = `<div class="grid">${cards}</div>`;
-}
+  hTitle.textContent = '🌿 I Tuoi Pollai';
+  nav.innerHTML = `
+    <button class="btn btn-icon" onclick="currentView='manage';render()" title="Gestione pollai">⚙️</button>
+    <button class="btn btn-sm" onclick="currentView='dashboard';render()">📊 Report</button>`;
 
-function renderDetail() {
-  const coop = state.coops.find(c=>c.id===selectedCoop);
-  header.textContent = coop.name;
-  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Annulla</button>`;
-  const r = state.records[selectedCoop][todayEpoch()] || {};
-  const { start, end } = getRange();
-  let totalEggs=0, totalDead=0;
-  Object.entries(state.records[selectedCoop]).forEach(([d, rec]) => {
-    if(d>=start && d<=end) { totalEggs += rec.uova||0; totalDead += rec.morti||0; }
-  });
+  const ids  = state.coops.map(c => c.id);
+  const tots = sumCoops(ids, 'WEEK');
+  const done = ids.filter(hasTodayRecord).length;
+  const all  = ids.length;
 
-  app.innerHTML = `
-    <div class="card" style="display:flex; gap:12px">
-        <div class="stat"><span>${totalEggs}</span><label>Uova ${currentPeriod==='WEEK'?'Sett.':currentPeriod==='MONTH'?'Mese':'Anno'}</label></div>
-        <div class="stat"><span>${totalDead}</span><label>Perse</label></div>
-    </div>
-    <div class="card">
-      <h3 style="margin-bottom:16px; font-size:1rem">📝 Registro di Oggi</h3>
-      <label>Galline Attive</label><input class="input" type="number" id="galline" value="${r.galline||''}" placeholder="Quante galline ci sono?">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
-          <div><label>Aggiunte (+)</label><input class="input" type="number" id="aggiunte" value="${r.aggiunte||''}"></div>
-          <div><label>Morti/Cess. (-)</label><input class="input" type="number" id="morti" value="${r.morti||''}"></div>
+  const summary = `
+    <div class="card" style="margin-bottom:14px">
+      <div class="section-title">Questa settimana — tutti i pollai</div>
+      <div class="grid-3">
+        <div class="stat-box"><span class="val">${tots.galline}</span><label>🐓 Galline</label></div>
+        <div class="stat-box"><span class="val egg">${tots.uova}</span><label>🥚 Uova</label></div>
+        <div class="stat-box"><span class="val dead">${tots.morti}</span><label>💀 Morti</label></div>
       </div>
-      <label>Uova Raccolte</label><input class="input" type="number" id="uova" value="${r.uova||''}" placeholder="0">
-      <div style="margin: 10px 0 20px 0; display:flex; align-items:center; gap:10px">
-          <input type="checkbox" id="pulcini" style="width:20px; height:20px" ${r.pulcini?'checked':''}>
-          <label for="pulcini" style="margin:0">Presenza Pulcini 🐣</label>
-      </div>
-      <label>Note aggiuntive</label><textarea id="note" rows="2" class="input" placeholder="Note sulla salute o altro...">${r.note||''}</textarea>
-      <button class="btn" style="width:100%" onclick="saveDay()">💾 Salva Registro</button>
-    </div>
-    <h3 style="margin:24px 0 12px; font-size:0.9rem; color:var(--text-dim); text-transform:uppercase">Ultime 7 giornate</h3>
-    <div id="history"></div>
-  `;
-  renderHistory();
-}
+    </div>`;
 
-window.saveDay = () => {
-  const d = todayEpoch();
-  state.records[selectedCoop][d] = {
-    galline: +document.getElementById('galline').value||0,
-    aggiunte: +document.getElementById('aggiunte').value||0,
-    morti: +document.getElementById('morti').value||0,
-    uova: +document.getElementById('uova').value||0,
-    pulcini: document.getElementById('pulcini').checked,
-    note: document.getElementById('note').value
-  };
-  save(); render();
-};
+  const statusBar = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span style="font-family:'Syne',sans-serif;font-size:0.75rem;color:var(--text-dim)">
+        Oggi: <strong style="color:${done===all?'var(--primary)':'var(--accent)'}">${done}/${all} registrati</strong>
+      </span>
+      <span style="font-size:0.7rem;color:var(--text-dim)">${formatDate(todayStr())}</span>
+    </div>`;
 
-function renderHistory() {
-  const hist = Object.entries(state.records[selectedCoop]).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
-  document.getElementById('history').innerHTML = hist.map(([d,r]) => 
-    `<div class="card" style="padding:12px">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
-            <span style="font-weight:700; font-size:0.9rem">${d}</span>
-            ${r.pulcini?'<span class="badge-pulcini">🐣 Pulcini</span>':''}
-        </div>
-        <div style="font-size:0.85rem; color:var(--text-dim)">
-            🐔 <b>${r.galline}</b> &nbsp; | &nbsp; 🥚 <b>${r.uova}</b> &nbsp; | &nbsp; <span style="color:var(--danger)">⚠️ ${r.morti}</span>
-            ${r.note ? '<div style="margin-top:8px; padding-top:8px; border-top:1px solid #334155; font-style:italic">"'+r.note+'"</div>' : ''}
-        </div>
-    </div>`).join('');
-}
-
-function renderDashboard() {
-  header.textContent = '📊 Riepilogo Globale';
-  nav.innerHTML = `<button class="btn btn-sec" onclick="currentView='home';render()">Chiudi</button>`;
-  const { start, end } = getRange();
-  let totalHens=0, totalEggs=0, totalDead=0;
-  let rows = state.coops.map(c => {
-    let r = state.records[c.id];
-    let hens = 0, eggs = 0, dead = 0;
-    if(r) {
-      const last = Object.keys(r).sort().pop();
-      hens = r[last]?.galline || 0;
-      Object.entries(r).forEach(([d, rec]) => { if(d>=start && d<=end) { eggs+=rec.uova||0; dead+=rec.morti||0; } });
-    }
-    totalHens+=hens; totalEggs+=eggs; totalDead+=dead;
-    return `
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding: 12px 16px">
-      <div>
-        <div style="font-weight:700">${c.name}</div>
-        <div style="font-size:0.75rem; color:var(--text-dim)">Attuali: ${hens} galline</div>
-      </div>
-      <div style="text-align:right">
-        <div style="color:var(--primary); font-weight:800">🥚 ${eggs}</div>
-        <div style="font-size:0.75rem; color:var(--danger)">⚠️ ${dead} morti</div>
-      </div>
+  const cards = state.coops.map(c => {
+    const rec = (state.records[c.id]||{})[todayStr()];
+    const sub = rec ? `🥚 ${rec.uova||0} uova · 🐓 ${rec.galline||0} galline` : 'Nessun dato oggi';
+    return `<div class="coop-card" onclick="currentView='entry';render()" style="cursor:pointer">
+      ${hasTodayRecord(c.id) ? '<span class="done-badge">✓ OK</span>' : ''}
+      <div class="icon">🐓</div>
+      <strong>${c.name}</strong>
+      <small>${sub}</small>
     </div>`;
   }).join('');
 
-  app.innerHTML = `
-    <div class="periods">
-      <button class="${currentPeriod==='WEEK'?'active':''}" onclick="setPeriod('WEEK')">Settimana</button>
-      <button class="${currentPeriod==='MONTH'?'active':''}" onclick="setPeriod('MONTH')">Mese</button>
-      <button class="${currentPeriod==='YEAR'?'active':''}" onclick="setPeriod('YEAR')">Anno</button>
-    </div>
-    <div style="display:flex; gap:10px; margin-bottom:20px">
-      <div class="stat"><span>${totalHens}</span><label>Galline Tot.</label></div>
-      <div class="stat"><span>${totalEggs}</span><label>Uova Tot.</label></div>
-      <div class="stat"><span>${totalDead}</span><label>Morti Tot.</label></div>
-    </div>
-    ${rows}
-    <button class="btn btn-sec" style="width:100%; margin-top:16px; background:#1e293b" onclick="exportCSV()">📥 Scarica Report CSV</button>
-  `;
+  app.innerHTML = summary + statusBar +
+    `<div class="coop-grid">${cards}</div>` +
+    `<button class="btn" onclick="currentView='entry';render()">✏️ Inserisci dati di oggi (tutti i pollai)</button>
+    <div style="height:8px"></div>
+    <small style="color:var(--text-dim);display:block;text-align:center">
+      💡 Clicca su ⚙️ per rinominare o aggiungere pollai<br>
+      📊 Report per vedere statistiche e confronti
+    </small>`;
 }
 
-window.setPeriod = p => { currentPeriod=p; render(); };
-window.exportCSV = () => {
-  const { start, end } = getRange();
-  let csv = `Pollaio;Galline Attuali;Uova (${currentPeriod});Morti (${currentPeriod})\n`;
+// ═══════════════════════════════════════════
+//  ENTRY — TUTTI I POLLAI IN UNA SCHERMATA
+// ═══════════════════════════════════════════
+function renderEntry() {
+  hTitle.textContent = '✏️ Inserimento dati';
+  nav.innerHTML = `<button class="btn btn-sm" onclick="currentView='home';render()">← Indietro</button>`;
+
+  const blocks = state.coops.map(c => {
+    const r    = (state.records[c.id]||{})[todayStr()] || {};
+    const done = hasTodayRecord(c.id);
+    return `
+      <div class="entry-block">
+        <div class="entry-block-title">
+          <span>🐓 ${c.name}</span>
+          ${done ? '<span class="done-inline">✓ Già salvato</span>' : ''}
+        </div>
+        <label class="input-label">Galline attive</label>
+        <input class="input" type="number" inputmode="numeric" id="g-${c.id}"
+               value="${r.galline||''}" placeholder="0" min="0">
+        <div class="grid-2">
+          <div>
+            <label class="input-label">🥚 Uova raccolte</label>
+            <input class="input" type="number" inputmode="numeric" id="u-${c.id}"
+                   value="${r.uova||''}" placeholder="0" min="0" style="margin-bottom:0">
+          </div>
+          <div>
+            <label class="input-label">💀 Morti</label>
+            <input class="input" type="number" inputmode="numeric" id="m-${c.id}"
+                   value="${r.morti||''}" placeholder="0" min="0" style="margin-bottom:0">
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <p style="color:var(--text-dim);font-size:0.82rem;margin-bottom:14px">
+      ${formatDate(todayStr())} — compila i dati per ogni pollaio
+    </p>
+    ${blocks}
+    <button class="btn" onclick="saveAllDay()">💾 Salva tutti i pollai</button>
+    <small style="color:var(--text-dim);display:block;text-align:center;margin-top:8px">
+      Puoi modificare e salvare più volte — i dati di oggi verranno aggiornati
+    </small>
+    <div style="height:20px"></div>`;
+}
+
+window.saveAllDay = () => {
+  const errors = [];
   state.coops.forEach(c => {
-    let r = state.records[c.id] || {};
-    let hens = 0, eggs = 0, dead = 0;
-    const last = Object.keys(r).sort().pop();
-    hens = r[last]?.galline || 0;
-    Object.entries(r).forEach(([d, rec]) => { if(d>=start && d<=end) { eggs+=rec.uova||0; dead+=rec.morti||0; } });
-    csv += `${c.name};${hens};${eggs};${dead}\n`;
+    const galline = parseInt(document.getElementById(`g-${c.id}`)?.value) || 0;
+    const uova    = parseInt(document.getElementById(`u-${c.id}`)?.value) || 0;
+    const morti   = parseInt(document.getElementById(`m-${c.id}`)?.value) || 0;
+    if (galline < 0 || uova < 0 || morti < 0) { errors.push(c.name); return; }
+    if (!state.records[c.id]) state.records[c.id] = {};
+    state.records[c.id][todayStr()] = { galline, uova, morti };
   });
-  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = `Report_Pollai_${todayEpoch()}.csv`;
-  link.click();
+  if (errors.length) { alert('Valori negativi in: ' + errors.join(', ')); return; }
+  save();
+  showToast(`✓ ${state.coops.length} pollai salvati!`);
+  currentView = 'home';
+  render();
 };
 
+// ═══════════════════════════════════════════
+//  GESTIONE POLLAI ⚙️
+// ═══════════════════════════════════════════
+function renderManage() {
+  hTitle.textContent = '⚙️ Gestione Pollai';
+  nav.innerHTML = `<button class="btn btn-sm" onclick="currentView='home';render()">← Indietro</button>`;
+
+  const rows = state.coops.map(c => `
+    <div class="manage-row">
+      <span style="font-size:1.2rem">🐓</span>
+      <input class="input" type="text" id="mname-${c.id}" value="${c.name}" placeholder="Nome pollaio">
+      <button class="btn btn-icon" onclick="renameCoop(${c.id})" title="Salva nome">✓</button>
+      <button class="btn btn-icon btn-del" onclick="deleteCoop(${c.id})" title="Elimina pollaio">🗑</button>
+    </div>`).join('');
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="card-title">🐓 Pollai esistenti (${state.coops.length})</div>
+      ${rows || '<div class="empty">Nessun pollaio</div>'}
+      <small style="color:var(--text-dim);display:block;margin-top:8px">
+        Modifica il nome e clicca ✓ per salvare
+      </small>
+    </div>
+    <div class="card">
+      <div class="card-title">➕ Aggiungi nuovo pollaio</div>
+      <label class="input-label">Nome nuovo pollaio</label>
+      <input class="input" type="text" id="new-coop-name" placeholder="es. Recinto C">
+      <button class="btn" onclick="addCoop()">➕ Aggiungi</button>
+    </div>
+    <button class="btn btn-danger-outline" onclick="confirmReset()">⚠️ Reset completo app</button>
+    <small style="color:var(--text-dim);display:block;text-align:center;margin-top:6px">
+      Il reset cancella TUTTI i dati — operazione irreversibile
+    </small>`;
+}
+
+window.renameCoop = (id) => {
+  const v = document.getElementById(`mname-${id}`)?.value.trim();
+  if (!v) { alert('Il nome non può essere vuoto.'); return; }
+  const c = state.coops.find(c => c.id === id);
+  if (c) { c.name = v; save(); showToast('✓ Rinominato!'); renderManage(); }
+};
+
+window.deleteCoop = (id) => {
+  const c = state.coops.find(c => c.id === id);
+  if (!c) return;
+  if (!confirm(`Eliminare "${c.name}" e tutti i suoi dati storici?\n\nQuesta operazione è irreversibile.`)) return;
+  state.coops   = state.coops.filter(c => c.id !== id);
+  delete state.records[id];
+  if (dashCoop == id) dashCoop = 'ALL';
+  save(); showToast('Pollaio eliminato'); renderManage();
+};
+
+window.addCoop = () => {
+  const v = document.getElementById('new-coop-name')?.value.trim();
+  if (!v) { alert('Inserisci un nome.'); return; }
+  const id = state.nextId++;
+  state.coops.push({ id, name: v });
+  state.records[id] = {};
+  save(); showToast(`✓ "${v}" aggiunto!`); renderManage();
+};
+
+// ═══════════════════════════════════════════
+//  DASHBOARD — COMPLETA
+// ═══════════════════════════════════════════
+function renderDashboard() {
+  hTitle.textContent = '📊 Report';
+  nav.innerHTML = `<button class="btn btn-sm" onclick="currentView='home';render()">← Chiudi</button>`;
+
+  const allIds = state.coops.map(c => c.id);
+
+  // Assicura che dashCoop sia valido
+  if (dashCoop !== 'ALL' && !state.coops.find(c => c.id == dashCoop)) dashCoop = 'ALL';
+
+  const selIds = dashCoop === 'ALL' ? allIds : [parseInt(dashCoop)];
+  const tots   = sumCoops(selIds, dashPeriod);
+  const avgEggs = tots.days > 0 ? (tots.uova / tots.days).toFixed(1) : '—';
+  const eff    = tots.galline > 0
+    ? Math.min(100, Math.round(((tots.uova / Math.max(tots.days,1)) / tots.galline) * 100))
+    : 0;
+  const pLabel = { WEEK:'7 giorni', MONTH:'30 giorni', YEAR:'12 mesi' }[dashPeriod];
+  const selName = dashCoop !== 'ALL' ? (' · ' + state.coops.find(c=>c.id==dashCoop)?.name) : '';
+
+  // ── Tabs periodo
+  const periodTabs = `
+    <div class="tabs">
+      <button onclick="dashPeriod='WEEK';renderDashboard()"  class="${dashPeriod==='WEEK' ?'active':''}">7 giorni</button>
+      <button onclick="dashPeriod='MONTH';renderDashboard()" class="${dashPeriod==='MONTH'?'active':''}">30 giorni</button>
+      <button onclick="dashPeriod='YEAR';renderDashboard()"  class="${dashPeriod==='YEAR' ?'active':''}">12 mesi</button>
+    </div>`;
+
+  // ── Selettore pollai (visibile sempre quando ci sono più pollai)
+  let coopSelector = '';
+  if (state.coops.length > 1) {
+    const btns = [
+      `<button onclick="dashCoop='ALL';renderDashboard()" class="${dashCoop==='ALL'?'active':''}">🔄 Tutti (${state.coops.length})</button>`,
+      ...state.coops.map(c =>
+        `<button onclick="dashCoop=${c.id};renderDashboard()" class="${dashCoop==c.id?'active':''}">🐓 ${c.name}</button>`)
+    ].join('');
+    coopSelector = `
+      <div style="margin-bottom:14px">
+        <label class="filter-label">Filtra per pollaio</label>
+        <div class="tabs" style="margin-bottom:0">${btns}</div>
+      </div>`;
+  }
+
+  // ── KPI
+  const kpi = `
+    <div class="card">
+      <div class="section-title">Riepilogo — ${pLabel}${selName}</div>
+      <div class="grid-2" style="margin-bottom:8px">
+        <div class="stat-box"><span class="val egg">${tots.uova}</span><label>🥚 Uova totali</label></div>
+        <div class="stat-box"><span class="val">${tots.galline}</span><label>🐓 Galline</label></div>
+      </div>
+      <div class="grid-3">
+        <div class="stat-box"><span class="val" style="font-size:1.1rem">${avgEggs}</span><label>Media/giorno</label></div>
+        <div class="stat-box"><span class="val dead">${tots.morti}</span><label>💀 Morti</label></div>
+        <div class="stat-box"><span class="val" style="font-size:1.1rem">${eff}%</span><label>Efficienza</label></div>
+      </div>
+      ${dashCoop === 'ALL' && state.coops.length > 1 
+        ? `<small style="color:var(--text-dim);display:block;margin-top:8px">📊 Dati aggregati da tutti i pollai</small>` 
+        : ''}
+    </div>`;
+
+  // ── Breakdown per pollaio (quando è selezionato "Tutti" e ci sono più pollai)
+  let breakdown = '';
+  if (dashCoop === 'ALL' && state.coops.length > 1) {
+    const maxUova = Math.max(...state.coops.map(c => sumCoops([c.id], dashPeriod).uova), 1);
+    const rows = state.coops.map(c => {
+      const s   = sumCoops([c.id], dashPeriod);
+      const pct = Math.round(s.uova / maxUova * 100);
+      return `<div class="coop-row">
+        <div class="coop-row-top">
+          <span class="name">🐓 ${c.name}</span>
+          <div class="nums">
+            <div class="num egg"><span>${s.uova}</span><label>🥚 uova</label></div>
+            <div class="num"><span>${s.galline}</span><label>galline</label></div>
+            ${s.morti > 0 ? `<div class="num dead"><span>${s.morti}</span><label>💀</label></div>` : ''}
+          </div>
+        </div>
+        <div class="trend-bar"><div class="trend-bar-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+    breakdown = `<div class="card"><div class="section-title">Confronto per pollaio</div>${rows}</div>`;
+  }
+
+  // ── Storico recente
+  let allRecs = [];
+  selIds.forEach(id => {
+    const recs = getRecordsInRange(id, dashPeriod);
+    const name = state.coops.find(c => c.id === id)?.name || '';
+    recs.forEach(([d,r]) => allRecs.push({d, r, name}));
+  });
+  allRecs.sort((a,b) => a.d < b.d ? 1 : -1);
+
+  const showCoopName = dashCoop === 'ALL' && state.coops.length > 1;
+  const histRows = allRecs.slice(0, 30).map(({d,r,name}) => `
+    <div class="history-row">
+      <div class="date">
+        ${formatDate(d)}
+        ${showCoopName ? `<br><span style="opacity:.6">${name}</span>` : ''}
+      </div>
+      <div class="pills">
+        <span class="pill pill-hen">🐓 ${r.galline||0}</span>
+        <span class="pill pill-egg">🥚 ${r.uova||0}</span>
+        ${r.morti > 0 ? `<span class="pill pill-dead">💀 ${r.morti}</span>` : ''}
+      </div>
+    </div>`).join('');
+
+  const history = `
+    <div class="card">
+      <div class="section-title">Storico recente (ultimi 30 giorni con dati)</div>
+      ${histRows || '<div class="empty"><div class="big">📭</div>Nessun dato nel periodo selezionato</div>'}
+    </div>`;
+
+  app.innerHTML = periodTabs + coopSelector + kpi + breakdown + history;
+}
+
+// ═══════════════════════════════════════════
+//  RESET
+// ═══════════════════════════════════════════
+window.confirmReset = () => {
+  if (confirm('⚠️ ATTENZIONE!\n\nCancellare TUTTI i dati?\n\nQuesta operazione è irreversibile.\nTutti i pollai e i dati storici andranno persi.')) {
+    localStorage.removeItem(DB_KEY);
+    location.reload();
+  }
+};
+
+// ═══════════════════════════════════════════
+//  START
+// ═══════════════════════════════════════════
 render();
 </script>
 </body>
